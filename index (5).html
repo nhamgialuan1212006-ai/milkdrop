@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILK DROP | Truy Xuất Nguồn Gốc & Đồng Sáng Tạo Nông Sản Việt</title>
+  <style>
+    :root {
+      --primary: #2D6A4F;
+      --primary-dark: #1B4332;
+      --primary-soft: #E8F3EC;
+      --accent: #40916C;
+      --bg-body: #F7F9F6;
+      --bg-card: #FFFFFF;
+      --text-main: #18261E;
+      --text-sub: #53665B;
+      --border: #DCE7DF;
+      --shadow-sm: 0 4px 16px rgba(27, 67, 50, 0.05);
+      --shadow-lg: 0 18px 40px rgba(27, 67, 50, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .batch-bar {
+      background: var(--primary-dark);
+      color: #E8F3EC;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .batch-bar strong { color: #95D5B2; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      letter-spacing: 0.6px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(45, 106, 79, 0.25);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover { background: var(--primary-soft); }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      padding: 52px 0 44px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 0;
+        gap: 28px;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      line-height: 1.18;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .kpi-card span {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .hero-img-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 5px solid #fff;
+      background: #fff;
+      aspect-ratio: 5 / 4;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    section { padding: 52px 0; }
+
+    .section-title {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 36px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-sub);
+      font-size: 1rem;
+    }
+
+    .flavor-selector {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .f-tab {
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .f-tab.active {
+      border-color: var(--primary-dark);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+
+    .flavor-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 840px) {
+      .flavor-panel {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .coop-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .flavor-panel h3 {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .spec-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .spec-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .spec-box strong {
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .panel-img {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      aspect-ratio: 10 / 9;
+      background: #fff;
+    }
+
+    .panel-img img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* USAGE CARD: PHOTO ON LEFT (anh3.jpg) + STEPS ON RIGHT */
+    .usage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 840px) {
+      .usage-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .usage-img {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      aspect-ratio: 15 / 16;
+      background: #fff;
+    }
+
+    .usage-img img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .step-idx {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .timer-bar {
+      margin-top: 20px;
+      background: var(--primary-soft);
+      border: 1.5px dashed var(--primary);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* MIX FLAVORS: 3 CARDS ON LEFT + PHOTO ON RIGHT (anh4.jpg) */
+    .mix-top-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 840px) {
+      .mix-top-grid { grid-template-columns: 1fr; }
+    }
+
+    .combo-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .combo-item:last-child { margin-bottom: 0; }
+
+    .combo-item h4 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .combo-item p {
+      font-size: 0.93rem;
+      color: var(--text-sub);
+    }
+
+    .mix-photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mix-photo-inner {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 23 / 19;
+    }
+
+    .mix-photo-inner img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .custom-mixer {
+      background: var(--primary-dark);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 840px) {
+      .custom-mixer {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .mixer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .mixer-controls { grid-template-columns: 1fr; }
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .cocreate-panel {
+      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (max-width: 840px) {
+      .cocreate-panel {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+
+    .vote-card {
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .vote-card:hover, .vote-card.selected {
+      background: rgba(255,255,255,0.22);
+      border-color: #95D5B2;
+    }
+
+    .vote-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vote-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.45);
+      flex-shrink: 0;
+    }
+
+    .bar-bg {
+      height: 7px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #95D5B2;
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    .circular-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 820px) {
+      .circular-grid { grid-template-columns: 1fr; }
+    }
+
+    .circ-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .circ-card h4 {
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .refill-input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 34px 20px;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="batch-bar">
+    ✓ Đã xác thực sản phẩm chính hãng <strong>MILK DROP</strong> • Mã lô: <strong>MD-VN-2026</strong> • Đạt chuẩn 3 Không
+  </div>
+
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">M</div>
+      <span>MILK DROP</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#vung-trong">5 Vị Nông Sản</a>
+      <a href="#cach-pha">Pha 15 Giây & Quán Cà Phê</a>
+      <a href="#mix-vi">Mix Vị Sáng Tạo</a>
+      <a href="#dong-sang-tao">Bình Chọn Hương Vị</a>
+    </nav>
+    <a href="https://forms.gle/ucctgQcZdvpNfhKG7" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">Bình chọn vị mới ↗</a>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="pill">🌿 SỮA HẠT SẤY THĂNG HOA • NÔNG SẢN ĐẶC SẢN VIỆT</span>
+        <h1>Tinh Túy Hạt Việt Kết Viên – 15 Giây Chạm Vị Nguyên Ngọt Lành</h1>
+        <p>Viên nén sữa hạt lập phương 20g kết tinh từ cốt nền 5 loại hạt & ngũ cốc Việt Nam. Giữ trọn màu sắc pastel tự nhiên, không chất bảo quản, không đường tinh luyện.</p>
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <strong>20g / viên</strong>
+            <span>Lập phương cô đặc</span>
+          </div>
+          <div class="kpi-card">
+            <strong>15 Giây</strong>
+            <span>Tan mịn không tách dầu</span>
+          </div>
+          <div class="kpi-card">
+            <strong>-75% Nhựa</strong>
+            <span>Túi nạp Smart Refill</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#vung-trong" class="btn btn-primary">Truy xuất 5 vùng trồng</a>
+          <a href="#mix-vi" class="btn btn-outline">Khám phá công thức Mix vị</a>
+        </div>
+      </div>
+
+      <div class="hero-img-wrap">
+        <img src="anh1.jpg" alt="5 viên nén sữa hạt lập phương pastel Milk Drop" />
+      </div>
+    </section>
+
+    <!-- 5 FLAVORS -->
+    <section id="vung-trong">
+      <div class="section-title">
+        <h2>Bộ 5 Hương Vị Đặc Sản Việt Nam</h2>
+        <p>Chọn từng viên sữa pastel bên dưới để xem câu chuyện hợp tác xã vùng trồng, thành phần và lượng calo.</p>
+      </div>
+
+      <div class="flavor-selector">
+        <button class="f-tab active" onclick="setFlavor(0, this)">
+          <span class="swatch" style="background:#F5EFE0;"></span> Vị Hạt Sen Đồng Tháp
+        </button>
+        <button class="f-tab" onclick="setFlavor(1, this)">
+          <span class="swatch" style="background:#B8AFC4;"></span> Vị Đậu Đen Xanh Lòng
+        </button>
+        <button class="f-tab" onclick="setFlavor(2, this)">
+          <span class="swatch" style="background:#B56B65;"></span> Vị Gạo Lứt Huyết Rồng
+        </button>
+        <button class="f-tab" onclick="setFlavor(3, this)">
+          <span class="swatch" style="background:#9BC98E;"></span> Vị Lá Dứa Hạt Điều
+        </button>
+        <button class="f-tab" onclick="setFlavor(4, this)">
+          <span class="swatch" style="background:#EED67E;"></span> Vị Bắp Nếp Sữa Hạt
+        </button>
+      </div>
+
+      <div class="flavor-panel">
+        <div>
+          <span class="coop-badge" id="fCoop">HTX Tháp Mười, Đồng Tháp • Mã lô: MD-DT-2026</span>
+          <h3 id="fName">Vị Hạt Sen Đồng Tháp (Màu Trắng Kem)</h3>
+          <p id="fDesc" style="color: var(--text-sub);">
+            Tuyển chọn đài sen tươi từ vùng đất sen hồng Đồng Tháp, kết hợp cốt nền 5 loại hạt Việt và vị ngọt thanh chỉ số đường huyết thấp từ đường thốt nốt, cỏ ngọt Stevia và quả chà là. Hương thơm dịu nhẹ, giúp thư giãn tinh thần.
+          </p>
+          <div class="specs-grid">
+            <div class="spec-box">
+              <span>Năng lượng / 20g</span>
+              <strong id="fCalo">98 Kcal</strong>
+            </div>
+            <div class="spec-box">
+              <span>Màu sắc tự nhiên</span>
+              <strong id="fColor">Trắng kem nguyên bản</strong>
+            </div>
+            <div class="spec-box">
+              <span>Chất tạo ngọt</span>
+              <strong>Thốt nốt & Chà là</strong>
+            </div>
+          </div>
+          <p style="font-size:0.9rem; color: var(--primary-dark); font-weight:600;" id="fImpact">
+            🌱 Giá trị bền vững: Thu mua trực tiếp từ nông hộ Đồng Tháp, 100% bã sen sau lọc được sấy giòn làm snack dinh dưỡng.
+          </p>
+        </div>
+
+        <div class="panel-img">
+          <img src="anh2.jpg" alt="Cốt nền 5 loại hạt và ngũ cốc Việt Nam" />
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO USE (PHOTO ON LEFT + STEPS ON RIGHT) -->
+    <section id="cach-pha">
+      <div class="section-title">
+        <h2>Cách Dùng & Giải Pháp 3 Trong 1 Cho Quán Cà Phê</h2>
+        <p>Dịch sữa được xay nghiền mịn và đồng hóa trước khi sấy thăng hoa, hoàn nguyên trong 15 giây mà không tách dầu.</p>
+      </div>
+
+      <div class="usage-card">
+        <div class="usage-img">
+          <img src="anh3.jpg" alt="Ly sữa hạt hoàn nguyên 15 giây từ viên nén Milk Drop" />
+        </div>
+
+        <div>
+          <div class="mode-switch">
+            <button class="mode-btn active" onclick="switchMode('b2c', this)">Dành cho Cá nhân (B2C)</button>
+            <button class="mode-btn" onclick="switchMode('b2b', this)">Dành cho Quán Cà Phê (B2B)</button>
+          </div>
+
+          <div id="modeB2C">
+            <h3 style="color:var(--primary-dark); margin-bottom:16px;">3 Bước Pha Cốc Sữa Hạt 200ml Tại Nhà</h3>
+            <div class="step-row">
+              <div class="step-idx">1</div>
+              <div><strong>Thả 1 viên lập phương 20g</strong> vào ly thủy tinh hoặc bình lắc.</div>
+            </div>
+            <div class="step-row">
+              <div class="step-idx">2</div>
+              <div><strong>Rót 200ml nước lọc nguội hoặc nước ấm (40°C–60°C)</strong>, không cần đun nấu hay dùng máy xay.</div>
+            </div>
+            <div class="step-row">
+              <div class="step-idx">3</div>
+              <div><strong>Khuấy đều trong 15 giây</strong> để thưởng thức ly sữa sánh mịn, giữ trọn vị nguyên bản.</div>
+            </div>
+          </div>
+
+          <div id="modeB2B" style="display:none;">
+            <h3 style="color:var(--primary-dark); margin-bottom:16px;">Giải Pháp Pha Chế Tối Ưu Vận Hành Cho Quán</h3>
+            <div class="step-row">
+              <div class="step-idx">1</div>
+              <div><strong>Định lượng chuẩn xác:</strong> Dùng 2 viên (40g) với 150ml nước làm nền Latte sữa hạt hoặc Matcha sữa hạt trong 15 giây.</div>
+            </div>
+            <div class="step-row">
+              <div class="step-idx">2</div>
+              <div><strong>Không cần tủ lạnh lớn:</strong> Bảo quản ở nhiệt độ phòng, giúp quán nhỏ tiết kiệm diện tích và điện năng.</div>
+            </div>
+            <div class="step-row">
+              <div class="step-idx">3</div>
+              <div><strong>Không hao hụt – Dễ tính giá vốn:</strong> Pha tới đâu dùng tới đó, không lo đổ bỏ sữa hạt tươi hết hạn cuối ngày.</div>
+            </div>
+          </div>
+
+          <div class="timer-bar">
+            <div>
+              <div style="font-size:0.8rem; font-weight:700; color:var(--primary);">MÔ PHỎNG THỜI GIAN KHUẤY TAN</div>
+              <div style="font-size:1.65rem; font-weight:800; color:var(--primary-dark);" id="clockText">15.0 giây</div>
+            </div>
+            <button class="btn btn-primary" id="clockBtn" onclick="runClock()">Bấm thử đếm ngược 15s</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIX FLAVORS (3 CARDS ON LEFT + PHOTO ON RIGHT) -->
+    <section id="mix-vi">
+      <div class="section-title">
+        <h2>Cách Các Hạt Mix Với Nhau</h2>
+        <p>Kết hợp 2 viên khác vị trong bình 350ml để sáng tạo hương vị riêng theo khẩu vị và thói quen hàng ngày.</p>
+      </div>
+
+      <div class="mix-top-grid">
+        <div>
+          <div class="combo-item">
+            <h4>1. Hạt Sen Đồng Tháp + Lá Dứa Hạt Điều</h4>
+            <p><strong>Thanh mát & Thư giãn:</strong> Vị bùi dịu của hạt sen hòa quyện hương lá dứa thơm mát và độ béo ngậy từ hạt điều Bình Phước.</p>
+          </div>
+
+          <div class="combo-item">
+            <h4>2. Gạo Lứt Huyết Rồng + Đậu Đen Xanh Lòng</h4>
+            <p><strong>Đậm đà & No lâu:</strong> Ngũ cốc gạo đỏ rang mộc mạc kết hợp đậu đen xanh lòng giàu chất xơ, lý tưởng cho bữa sáng hoặc người tập gym.</p>
+          </div>
+
+          <div class="combo-item">
+            <h4>3. Bắp Nếp Sữa Hạt + Lá Dứa Hạt Điều</h4>
+            <p><strong>Ngọt thơm chuẩn gu trẻ:</strong> Bắp nếp dẻo ngọt tự nhiên hòa cùng lá dứa & hạt điều như một ly sữa tươi nấu thủ công.</p>
+          </div>
+        </div>
+
+        <div class="mix-photo-card">
+          <div class="mix-photo-inner">
+            <img src="anh4.jpg" alt="Nguyên liệu các hạt mix vị Milk Drop" />
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-mixer">
+        <div>
+          <h4 style="font-size:1.2rem;">✨ Công Cụ Tự Phối Mix 2 Viên (350ml nước)</h4>
+          <p style="font-size:0.9rem; color:#D8F3DC; margin-top:6px;">Chọn 2 vị bất kỳ trong bộ 5 hương vị Milk Drop để nhận gợi ý kết hợp hương vị chuẩn gu:</p>
+        </div>
+        <div>
+          <div class="mixer-controls">
+            <select id="sel1" onchange="calcMix()">
+              <option value="Hạt Sen Đồng Tháp">Viên 1: Hạt Sen Đồng Tháp</option>
+              <option value="Đậu Đen Xanh Lòng">Viên 1: Đậu Đen Xanh Lòng</option>
+              <option value="Gạo Lứt Huyết Rồng">Viên 1: Gạo Lứt Huyết Rồng</option>
+              <option value="Lá Dứa Hạt Điều">Viên 1: Lá Dứa Hạt Điều</option>
+              <option value="Bắp Nếp Sữa Hạt">Viên 1: Bắp Nếp Sữa Hạt</option>
+            </select>
+            <select id="sel2" onchange="calcMix()">
+              <option value="Lá Dứa Hạt Điều">Viên 2: Lá Dứa Hạt Điều</option>
+              <option value="Hạt Sen Đồng Tháp">Viên 2: Hạt Sen Đồng Tháp</option>
+              <option value="Đậu Đen Xanh Lòng">Viên 2: Đậu Đen Xanh Lòng</option>
+              <option value="Gạo Lứt Huyết Rồng">Viên 2: Gạo Lứt Huyết Rồng</option>
+              <option value="Bắp Nếp Sữa Hạt">Viên 2: Bắp Nếp Sữa Hạt</option>
+            </select>
+          </div>
+          <div style="background:rgba(255,255,255,0.12); padding:13px 16px; border-radius:12px; font-size:0.92rem;" id="mixDesc">
+            Gợi ý: <strong>1 viên Hạt Sen + 1 viên Lá Dứa Hạt Điều</strong> → Vị thanh bùi, thơm dịu nhẹ, rất hợp uống thư giãn buổi tối.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CO-CREATION & CIRCULAR ECONOMY -->
+    <section id="dong-sang-tao">
+      <div class="cocreate-panel">
+        <div>
+          <span class="pill" style="background:rgba(255,255,255,0.16); color:#D8F3DC;">3. CHO KHÁCH CÙNG TẠO RA SẢN PHẨM</span>
+          <h2 style="font-size:clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom:14px;">Bình Chọn Hương Vị Được Yêu Thích & Set Quà Giới Hạn</h2>
+          <p style="color:#D8F3DC; margin-bottom:20px;">
+            Milk Drop sử dụng trực tiếp dữ liệu quét mã QR và bình chọn từ bạn trong 5 hương vị đặc sản Việt để quyết định set hộp quà giới hạn theo mùa hoặc dịp Lễ Tết. Cách làm này giúp bạn gắn bó như người đồng sáng tạo và giúp nhóm tối ưu sản xuất, giảm rủi ro tồn kho.
+          </p>
+          <a href="https://forms.gle/ucctgQcZdvpNfhKG7" target="_blank" rel="noopener" class="btn" style="background:#95D5B2; color:#1B4332;">
+            Mở Form Bình Chọn & Đề Xuất Vị Mới ↗
+          </a>
+        </div>
+
+        <div>
+          <p style="font-weight:700; margin-bottom:12px; color:#D8F3DC;">Chạm để bình chọn trực tiếp trong 5 vị Milk Drop:</p>
+
+          <div class="vote-card" onclick="voteNow(0, this)">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.93rem;">
+              <span class="vote-label"><span class="vote-dot" style="background:#F5EFE0;"></span> 1. Vị Hạt Sen Đồng Tháp</span>
+              <span id="pct0">28%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" id="bar0" style="width:28%;"></div></div>
+          </div>
+
+          <div class="vote-card" onclick="voteNow(1, this)">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.93rem;">
+              <span class="vote-label"><span class="vote-dot" style="background:#9BC98E;"></span> 2. Vị Lá Dứa Hạt Điều</span>
+              <span id="pct1">24%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" id="bar1" style="width:24%;"></div></div>
+          </div>
+
+          <div class="vote-card" onclick="voteNow(2, this)">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.93rem;">
+              <span class="vote-label"><span class="vote-dot" style="background:#B56B65;"></span> 3. Vị Gạo Lứt Huyết Rồng</span>
+              <span id="pct2">19%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" id="bar2" style="width:19%;"></div></div>
+          </div>
+
+          <div class="vote-card" onclick="voteNow(3, this)">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.93rem;">
+              <span class="vote-label"><span class="vote-dot" style="background:#B8AFC4;"></span> 4. Vị Đậu Đen Xanh Lòng</span>
+              <span id="pct3">16%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" id="bar3" style="width:16%;"></div></div>
+          </div>
+
+          <div class="vote-card" onclick="voteNow(4, this)">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.93rem;">
+              <span class="vote-label"><span class="vote-dot" style="background:#EED67E;"></span> 5. Vị Bắp Nếp Sữa Hạt</span>
+              <span id="pct4">13%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" id="bar4" style="width:13%;"></div></div>
+          </div>
+
+          <p id="voteMsg" style="font-size:0.88rem; color:#95D5B2; margin-top:8px; min-height:20px;"></p>
+        </div>
+      </div>
+
+      <div class="circular-grid">
+        <div class="circ-card">
+          <h4>♻️ Vòng Tuần Hoàn Smart Refill Đo Đếm Thật</h4>
+          <p style="color:var(--text-sub); font-size:0.93rem;">
+            Mỗi túi nạp lại giúp bạn tiết kiệm <strong>45g nhựa (giảm 75% rác thải bao bì)</strong> so với mua hộp mới. Nhập mã trên túi hoặc gửi qua biểu mẫu chính thức để tích điểm đổi quà xanh:
+          </p>
+          <div class="refill-input-row">
+            <input type="text" id="refillCode" placeholder="Nhập mã túi (VD: MD-RF-01)..." style="flex:1; min-width:170px;" />
+            <button class="btn btn-primary" onclick="redeemRefill()">Kiểm tra mã</button>
+            <a href="https://forms.gle/ucctgQcZdvpNfhKG7" target="_blank" rel="noopener" class="btn btn-outline">Gửi tích điểm ↗</a>
+          </div>
+          <p id="refillMsg" style="font-size:0.86rem; color:var(--primary); font-weight:600; margin-top:8px;"></p>
+        </div>
+
+        <div class="circ-card">
+          <h4>🌾 Câu Chuyện "Không Bỏ Phí Gì"</h4>
+          <p style="color:var(--text-sub); font-size:0.93rem;">
+            100% phần bã hạt giàu chất xơ sau khi lọc dịch sữa đều được Milk Drop sấy giòn chế biến thành <strong>Snack bã hạt hoặc bột xơ dinh dưỡng</strong>, dùng làm quà tặng kèm cho khách hàng mua theo gói hoặc đổi điểm Smart Refill.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>MILK DROP</strong> – Dự án Khởi nghiệp Sinh viên | Sữa hạt cô đặc dạng viên nén sấy thăng hoa từ Nông sản Việt.
+  </footer>
+
+  <script>
+    const flavorData = [
+      {
+        coop: "HTX Tháp Mười, Đồng Tháp • Mã lô: MD-DT-2026",
+        name: "Vị Hạt Sen Đồng Tháp (Màu Trắng Kem)",
+        desc: "Tuyển chọn đài sen tươi từ vùng đất sen hồng Đồng Tháp, kết hợp cốt nền 5 loại hạt Việt và vị ngọt thanh chỉ số đường huyết thấp từ đường thốt nốt, cỏ ngọt Stevia và quả chà là. Hương thơm dịu nhẹ, giúp thư giãn tinh thần.",
+        calo: "98 Kcal",
+        color: "Trắng kem nguyên bản",
+        impact: "🌱 Giá trị bền vững: Thu mua trực tiếp từ nông hộ Đồng Tháp, 100% bã sen sau lọc được sấy giòn làm snack dinh dưỡng."
+      },
+      {
+        coop: "HTX Nông Sản Xanh Nghệ An • Mã lô: MD-DD-2026",
+        name: "Vị Đậu Đen Xanh Lòng (Màu Xám Tím)",
+        desc: "Hạt đậu đen xanh lòng bản địa rang chuẩn độ trước khi nghiền mịn và sấy thăng hoa cùng cốt nền 5 loại hạt Việt, giữ trọn sắc xám tím tự nhiên và hậu vị bùi béo thanh mát.",
+        calo: "102 Kcal",
+        color: "Xám tím tự nhiên",
+        impact: "🌱 Giá trị bền vững: Canh tác thuận tự nhiên, cung cấp nguồn chất xơ dồi dào và thanh mát cơ thể."
+      },
+      {
+        coop: "Vùng Lúa Hữu Cơ Sóc Trăng • Mã lô: MD-GL-2026",
+        name: "Vị Gạo Lứt Huyết Rồng (Màu Nâu Đỏ)",
+        desc: "Hạt gạo lứt huyết rồng nguyên cám giàu dưỡng chất hòa quyện cùng cốt nền hạt điều, macca và đường thốt nốt hữu cơ, mang lại sắc nâu đỏ ấm áp và nguồn năng lượng bền bỉ.",
+        calo: "105 Kcal",
+        color: "Nâu đỏ nguyên cám",
+        impact: "🌱 Giá trị bền vững: Giữ nguyên lớp cám gạo giàu vitamin nhóm B, giúp no lâu cho người bận rộn và tập luyện."
+      },
+      {
+        coop: "HTX Bù Đăng, Bình Phước • Mã lô: MD-LD-2026",
+        name: "Vị Lá Dứa Hạt Điều (Màu Xanh Lá Non)",
+        desc: "Sự kết hợp đặc trưng giữa hạt điều chín cây Bình Phước béo ngậy và chiết xuất lá dứa tươi thơm ngát, tạo nên viên sữa màu xanh lá non bắt mắt hoàn toàn từ thực vật.",
+        calo: "112 Kcal",
+        color: "Xanh lá non tự nhiên",
+        impact: "🌱 Giá trị bền vững: Đồng hành cùng nông dân thủ phủ điều Bình Phước, không hương liệu nhân tạo, không phẩm màu."
+      },
+      {
+        coop: "HTX Nông Nghiệp Tây Nguyên • Mã lô: MD-BN-2026",
+        name: "Vị Bắp Nếp Sữa Hạt (Màu Vàng Bắp Non)",
+        desc: "Những bắp nếp dẻo ngọt thu hoạch đúng độ sữa, xay mịn và đồng hóa cùng cốt nền 5 loại hạt Việt, mang lại màu vàng bắp non tươi tắn và hương thơm như sữa bắp vừa nấu.",
+        calo: "100 Kcal",
+        color: "Vàng bắp non tự nhiên",
+        impact: "🌱 Giá trị bền vững: Thu mua nông sản tươi theo mùa vụ, giữ trọn vị ngọt tự nhiên từ hạt bắp và quả chà là."
+      }
+    ];
+
+    function setFlavor(idx, btn) {
+      document.querySelectorAll('.f-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const d = flavorData[idx];
+      document.getElementById('fCoop').textContent = d.coop;
+      document.getElementById('fName').textContent = d.name;
+      document.getElementById('fDesc').textContent = d.desc;
+      document.getElementById('fCalo').textContent = d.calo;
+      document.getElementById('fColor').textContent = d.color;
+      document.getElementById('fImpact').textContent = d.impact;
+    }
+
+    function switchMode(mode, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('modeB2C').style.display = mode === 'b2c' ? 'block' : 'none';
+      document.getElementById('modeB2B').style.display = mode === 'b2b' ? 'block' : 'none';
+    }
+
+    let clockTimer = null;
+    function runClock() {
+      if (clockTimer) clearInterval(clockTimer);
+      let sec = 15.0;
+      const txt = document.getElementById('clockText');
+      const btn = document.getElementById('clockBtn');
+      btn.textContent = "Đang khuấy tan...";
+      clockTimer = setInterval(() => {
+        sec -= 0.1;
+        if (sec <= 0) {
+          clearInterval(clockTimer);
+          txt.textContent = "Hoàn thành! Sữa sánh mịn ✨";
+          btn.textContent = "Thử lại 15s";
+        } else {
+          txt.textContent = sec.toFixed(1) + " giây";
+        }
+      }, 100);
+    }
+
+    function calcMix() {
+      const a = document.getElementById('sel1').value;
+      const b = document.getElementById('sel2').value;
+      const out = document.getElementById('mixDesc');
+      if (a === b) {
+        out.innerHTML = `Công thức đậm vị: <strong>2 viên ${a}</strong> pha với 350ml nước → Nhân đôi độ sánh mịn và hương vị nguyên bản.`;
+      } else {
+        out.innerHTML = `Gợi ý sáng tạo: <strong>1 viên ${a} + 1 viên ${b}</strong> pha với 350ml nước → Hòa quyện cân bằng giữa hương thơm tự nhiên và độ béo bùi từ cốt nền 5 hạt Việt.`;
+      }
+    }
+
+    let voteCounts = [28, 24, 19, 16, 13];
+    const voteNames = [
+      "Vị Hạt Sen Đồng Tháp",
+      "Vị Lá Dứa Hạt Điều",
+      "Vị Gạo Lứt Huyết Rồng",
+      "Vị Đậu Đen Xanh Lòng",
+      "Vị Bắp Nếp Sữa Hạt"
+    ];
+
+    function voteNow(idx, card) {
+      document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      voteCounts[idx] += 2;
+      const sum = voteCounts.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < 5; i++) {
+        const p = Math.round((voteCounts[i] / sum) * 100);
+        document.getElementById('pct' + i).textContent = p + '%';
+        document.getElementById('bar' + i).style.width = p + '%';
+      }
+      document.getElementById('voteMsg').textContent = `✓ Đã ghi nhận bình chọn cho "${voteNames[idx]}"! Bấm nút bên trái để gửi kèm thói quen & mã túi Smart Refill.`;
+    }
+
+    function redeemRefill() {
+      const code = document.getElementById('refillCode').value.trim();
+      const msg = document.getElementById('refillMsg');
+      if (!code) {
+        msg.textContent = "Vui lòng nhập mã in dưới đáy túi Smart Refill.";
+        return;
+      }
+      msg.textContent = `✓ Mã "${code}" hợp lệ (+10 điểm xanh & tiết kiệm 45g nhựa). Bấm "Gửi tích điểm" để lưu vào hệ thống nhóm!`;
+    }
+  </script>
+</body>
+</html>
